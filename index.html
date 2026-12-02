@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohan's FDE Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style id="css">
+/* VOICE everyday learning tracker, precise like a datasheet
+   IDEA a transit line map: 7 stations from AI Engineer to FDE, each filling as you tick work off
+   PICTURE the line itself, large, stations filled by progress, current stop marked
+   COLOUR cobalt title strip, white ground, pale cobalt zones, black ink; night #0a0d18
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT strip with title + overall %, line map band, then phase cards; phone: line turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf8);--mute:light-dark(#525a6e,#9aa3bd);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d5dcf5,#26304f);--co:#1240e0;--co2:light-dark(#1240e0,#7d98ff);--ok:light-dark(#0b7a43,#4fd18d);--card:light-dark(#ffffff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--co2)}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--co);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.strip h1{font-size:clamp(30px,4.6vw,48px);text-wrap:balance}
+.strip p{margin:8px 0 0;color:#dfe6ff;max-width:62ch}
+.big{font:700 clamp(44px,7vw,72px)/1 "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.big small{display:block;font:500 14px/1.4 Inter,sans-serif;color:#dfe6ff}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:18px;grid-column:1/-1;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .4s}
+.save{font-size:13px;color:#dfe6ff;grid-column:1/-1;margin-top:-6px}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.links a{flex:none;padding:14px 12px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav.links a:hover,nav.links a:focus-visible{color:var(--ink);border-color:var(--co2);outline:none}
+.map{background:var(--zone)}
+.map h2{font-size:22px;margin-bottom:6px}
+.map .sub{color:var(--mute);margin:0 0 22px}
+.line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.line::before{content:"";position:absolute;left:7%;right:7%;top:31px;height:6px;background:var(--co2);border-radius:3px}
+.st{position:relative;text-align:center;padding:0 4px}
+.st button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:8px;width:100%;border-radius:10px;padding:2px 0 6px}
+.st button:focus-visible{outline:2px solid var(--co2);outline-offset:2px}
+.dot{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--co2) calc(var(--p)*1%),var(--card) 0);border:4px solid var(--co2);box-shadow:0 0 0 5px var(--zone);position:relative}
+.dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+.dot b{position:relative;z-index:1;font:700 15px "Space Grotesk",sans-serif}
+.st.now .dot{border-color:#ff5a1f;box-shadow:0 0 0 5px var(--zone),0 0 0 9px color-mix(in srgb,#ff5a1f 35%,transparent)}
+.st.full .dot::after{background:var(--co2)}.st.full .dot b{color:#fff}
+.st .wk{font-size:13px;color:var(--mute);white-space:nowrap}
+.st .nm{font:600 15px/1.25 "Space Grotesk",sans-serif}
+.here{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:#ff5a1f;border-radius:4px;padding:1px 6px;margin-top:2px}
+.have{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.have span{font-size:14px;padding:4px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.have strong{font-size:14px;margin-right:4px}
+.phases{display:grid;gap:18px}
+.ph{border:1px solid var(--line);border-radius:12px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);overflow:hidden}
+.ph .main{padding:20px 22px}
+.ph .side{background:var(--zone);padding:20px 22px;display:grid;gap:14px;align-content:start}
+.ph header{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.ph h3{font-size:24px}
+.ph .wkk{color:var(--mute);font-size:14px;white-space:nowrap}
+.ph .pc{margin-left:auto;font:600 15px "Space Grotesk",sans-serif;color:var(--co2);white-space:nowrap}
+.ph.flag{border:2px solid #ff5a1f}
+.goal{margin:0 0 12px;color:var(--mute)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.todo label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:9px 8px;border-radius:8px;cursor:pointer;align-items:start}
+.todo label:hover{background:var(--zone)}
+.todo input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--co)}
+.todo .tx{font-size:15.5px}
+.todo input:checked+.tx{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.tag{display:inline-block;font-size:12.5px;color:var(--co2);border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap;text-decoration:none}
+.side h4{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--mute)}
+.side p{margin:0;font-size:15px}
+.side ul{margin:0;padding-left:18px;font-size:14.5px}
+.gate{border-left:3px solid var(--ok);padding-left:10px}
+.sec h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.sec .lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.nw{white-space:nowrap}
+select{font:15px Inter,sans-serif;padding:8px 10px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select:focus-visible{outline:2px solid var(--co2)}
+.fit{font-weight:600;white-space:nowrap}.fit.now{color:var(--ok)}.fit.st2{color:var(--co2)}.fit.later{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.steps{margin:0;padding-left:22px}.steps li{margin-bottom:6px}
+.src{columns:2;gap:28px;padding-left:18px;margin:0}.src li{break-inside:avoid;margin-bottom:8px}
+.zone{background:var(--zone)}
+footer{color:var(--mute);font-size:14px}
+.btn{font:600 14px Inter,sans-serif;padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--co2)}
+@media(max-width:900px){.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr);gap:6px}.line::before{left:33px;right:auto;top:30px;bottom:30px;width:6px;height:auto}.st{text-align:left}.st button{grid-template-columns:68px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px}.st .lbl{display:grid}.two{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media(max-width:600px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.big{text-align:left}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none;max-width:40%}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip band"><div class="wrap">
+<div><h1>Rohan's road from AI Engineer to Forward Deployed Engineer</h1>
+<p>12 weeks at 12–15 hours a week, beside TCS. Every stop ends in something a recruiter can open. Tick items as you finish them.</p></div>
+<div class="big"><span id="pct">0%</span><small id="cnt">0 of 0 done</small></div>
+<div class="bar"><i id="barI" style="width:0"></i></div>
+<div class="save" id="save">Loading your progress…</div>
+</div></header>
+<nav class="links" aria-label="Sections"><div class="wrap">
+<a href="#map">Line map</a><a href="#phases">Phases</a><a href="#jobs">Job tracker</a><a href="#interview">Interviews</a><a href="#sources">Sources</a>
+</div></nav>
+<section class="map band" id="map"><div class="wrap">
+<h2>Your line</h2>
+<p class="sub">Each stop fills as you tick its items. The orange ring is where you are now. Tap a stop to jump to it.</p>
+<ol class="line" id="line"></ol>
+<div class="have"><strong>Already have, skip:</strong><span>Python</span><span>DSA + SQL</span><span>Embeddings / NLP</span><span>RAG basics</span><span>Agent patterns + MCP theory</span><span>Kafka / FastAPI microservices</span><span>AWS Bedrock design</span><span>Local LLMs (Ollama)</span><span>Hackathon-speed builds</span></div>
+</div></section>
+<section class="band" id="phases"><div class="wrap phases" id="ph"></div></section>
+<section class="band zone sec" id="jobs"><div class="wrap">
+<h2>Job tracker</h2>
+<p class="lead">Live posts checked on 2 Dec 2026 (Indeed). Set a status as you go. Most proper FDE roles in India ask for 3–8 years, so start with the ones marked "Apply now".</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Company</th><th>Where</th><th>Experience</th><th>Pay</th><th>Fit</th><th>Status</th></tr></thead><tbody id="jb"></tbody></table></div>
+<p style="font-size:14px;color:var(--mute)">Also watch: DevRev (Delhi), Salesforce (Hyderabad), IFS (Pune), HCLTech Gen AI FDE, and Naukri searches for "FDE" and "Applied AI Engineer" every week.</p>
+</div></section>
+<section class="band sec" id="interview"><div class="wrap two">
+<div><h2>The interview loop</h2>
+<p class="lead">5–7 steps over 3–6 weeks. Decomposition and the customer case sink the most candidates.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Round</th><th>What it tests</th><th>Your prep</th></tr></thead><tbody>
+<tr><td>Recruiter screen</td><td>Motivation, client fit</td><td>60-second "why FDE" built on Nationwide</td></tr>
+<tr><td>Practical coding</td><td>Real-system code, not puzzles</td><td>Timed API client, parser, FastAPI service</td></tr>
+<tr><td>Decomposition</td><td>Breaking a vague problem into parts in 60 min</td><td>6 mocks in Phase 5</td></tr>
+<tr><td>Project deep dive</td><td>Ownership, trade-offs, failures</td><td>Flagship repo + "what broke" writeup</td></tr>
+<tr><td>Customer sim + behavioral</td><td>Handling a doubtful stakeholder</td><td>STAR stories, stakeholder framing</td></tr>
+</tbody></table></div></div>
+<div><h2>Decomposition in six moves</h2>
+<p class="lead">Ask before you solve. Palantir grades the process as much as the answer.</p>
+<ol class="steps"><li><b>Goal and users.</b> Who is in pain, what outcome do they pay for?</li><li><b>Real workflow.</b> The documented process is rarely the real one. Ask what goes wrong today.</li><li><b>Should it be built?</b> Which steps need an LLM, which stay rules or API calls?</li><li><b>Data and constraints.</b> Where data lives, who owns it, security and compliance.</li><li><b>Smallest valuable slice.</b> PoC → pilot → production, with exit conditions.</li><li><b>Metric.</b> Cost saved, risk reduced or revenue/SLA moved, and how you'd measure it.</li></ol></div>
+</div></section>
+<section class="band zone sec" id="sources"><div class="wrap">
+<h2>Where this came from</h2>
+<p class="lead">Built from 7 video transcripts, 3 published roadmaps and 11 live job descriptions. Five of the seven videos sell a course, so their salary claims are left out. Full reasoning is in the <a href="https://claude.ai/artifact/3kKdR3NJXAzQm6ftS5dNUu">reference doc</a>.</p>
+<ul class="src" id="src"></ul>
+<p style="margin-top:20px"><button class="btn" id="reset" type="button">Clear all ticks</button> <span id="rs" style="font-size:14px;color:var(--mute)"></span></p>
+</div></section>
+<footer class="band"><div class="wrap">Progress saves to this page itself, so it follows you across devices when synced; otherwise it stays in this browser.</div></footer>
+<script id="state" type="application/json">{"done":{},"jobs":{},"t":0}</script>
+<script id="app">
+{
+const P=[
+{id:"p0",nm:"Reposition",wk:"Week 0",goal:"Look like an FDE on paper before you learn anything new.",items:[
+["One-page Nationwide case study: problem, 5 requirements, architecture, guardrails, metrics","Your best story"],
+["Rewrite resume bullets as action, system, number",""],
+["Ask to join client calls on the Nationwide engagement","Sheryians"],
+["Ship one AI feature in your current TCS work and own it end to end","Sheryians"],
+["Apply to Genpact, Secninjaz, Immersive Infotech and crewAI","Job tracker"]],
+gate:"You can tell the Nationwide story in 3 minutes.",res:[["Pragmatic Engineer: what FDEs are","https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers"]]},
+{id:"p1",nm:"Production LLM",wk:"Weeks 1–3",goal:"Make one project you already built measurable.",items:[
+["Pick one stack and use it daily: Claude Agent SDK + Claude Code, or OpenAI Agents SDK","Vas · Genpact JD"],
+["Structured outputs and reliable tool calling",""],
+["Golden dataset of 50–100 cases for SmartKYC or Smart Retrieval Gate","7 of 9 JDs"],
+["LLM-as-judge, checked against your own labels","Your Outlier rubric work"],
+["Tracing with Langfuse or LangSmith",""],
+["Prompt versioning plus an eval gate that fails CI on regression",""],
+["Eval report: runs, passes, failures grouped by cause","Vas"]],
+build:"SmartKYC with an eval suite running in CI",gate:"A red CI run caught by your evals, then the fix.",
+res:[["Building effective AI agents","https://www.anthropic.com/engineering/building-effective-agents"],["Claude Agent SDK docs","https://code.claude.com/docs/en/agent-sdk/overview"],["Langfuse docs","https://langfuse.com/docs"]]},
+{id:"p2",nm:"Integration",wk:"Weeks 3–5",goal:"Connect agents to messy enterprise systems, safely.",items:[
+["OAuth2/OIDC, JWT, SSO and SAML basics",""],
+["Webhooks, pagination, idempotency keys, retries with backoff",""],
+["Build an MCP server: tools, resources, auth","4 of 9 JDs"],
+["LangGraph human-in-the-loop interrupts and checkpoints",""],
+["Connectors: ServiceNow, SharePoint (Graph), Confluence, Jira","Nationwide stack"],
+["OWASP LLM Top 10: prompt injection, tool permissions",""],
+["RBAC, read-only DB roles, PII redaction, audit logs","Krish project"],
+["UK GDPR basics for a UK client",""]],
+build:"MCP server over a mock ticketing API, with role scopes and an audit trail",gate:"A risky tool call pauses for approval and every call is logged.",
+res:[["Model Context Protocol","https://modelcontextprotocol.io/"],["OWASP Top 10 for LLM apps","https://owasp.org/www-project-top-10-for-large-language-model-applications/"]]},
+{id:"p3",nm:"Ship & operate",wk:"Weeks 5–7",goal:"Get it live, observable and cheap to run.",items:[
+["Docker and Compose; dev, staging and prod",""],
+["GitHub Actions CI/CD",""],
+["AWS ECS Fargate or Lambda + API Gateway, Secrets Manager, least-privilege IAM",""],
+["Private subnet and security groups for the database","Krish project"],
+["Terraform basics",""],
+["LLM gateway (LiteLLM): routing, fallbacks, caching","Krish · Piyush"],
+["Dashboard: token cost, p95 latency, eval score",""],
+["Next.js / TypeScript approval UI","6 of 9 JDs"]],
+build:"Phases 1–2 deployed with CI/CD and one dashboard",gate:"Live URL, green pipeline, one rollback drill done.",
+res:[["LiteLLM gateway","https://github.com/BerriAI/litellm"],["KDnuggets: 7 steps (Step 3 deploy)","https://www.kdnuggets.com/7-steps-to-become-a-forward-deployed-engineer-in-2026"]]},
+{id:"p4",nm:"Flagship project",wk:"Weeks 6–9",flag:1,goal:"Service-desk ticket-intelligence agent with a before/after number. Mirrors Nationwide requirements 3 and 5 on public data.",items:[
+["Wk 6 · Audit the triage workflow with its exceptions; decide which steps need an LLM; set a baseline","Vas"],
+["Wk 6 · Scope of work (PoC, pilot, production, exit conditions), design doc (HLD + LLD), 5-slide pitch","Krish"],
+["Wk 7 · Agent closes the loop: classify, find similar tickets, query read-only SQL CMDB, draft fix or SOP, route, with approval",""],
+["Wk 8 · Harden: schemas, failure catalog, idempotent writes, PII redaction, injection tests, evals in CI","Vas"],
+["Wk 9 · Shadow run against the baseline; measure cost, risk and SLA","Vas"],
+["Wk 9 · Show 2–3 real users; write the \"what broke\" postmortem","Anu"],
+["Wk 9 · Handover runbook, 5-min exec demo, 15-min engineering deep dive","Krish"]],
+build:"Public repo: scope, design doc, pitch, README with eval report, latency, cost, known failures",gate:"A before/after number you can defend to an engineer and a VP.",
+res:[["Greg Isenberg x Vas: the 30-day plan","https://youtu.be/zXysLUTLjw4"],["Krish Naik: end-to-end FDE project","https://youtu.be/FSZhPDzESPU"]]},
+{id:"p5",nm:"Customer craft",wk:"Weeks 8–10",goal:"Practise the part interviews weigh most.",items:[
+["Read The Mom Test; write a 10-question discovery script",""],
+["Decomposition mocks 1 and 2",""],["Decomposition mocks 3 and 4",""],["Decomposition mocks 5 and 6",""],
+["Practise stakeholder framing: build on their systems, de-risk it for them","Vas"],
+["Design doc with ADRs for the flagship",""]],
+gate:"6 mocks done, and a peer can't break your scoping in 5 minutes.",
+res:[["Exponent: decomposition interviews","https://www.tryexponent.com/blog/decomposition-interview"],["Exponent: Palantir FDE guide","https://www.tryexponent.com/guides/palantir-forward-deployed-engineer-interview"]]},
+{id:"p6",nm:"Interviews",wk:"Weeks 10–12",goal:"Run the loop and land interviews.",items:[
+["60-second \"why FDE\" story",""],
+["Timed practical coding: API client with retries, parse and validate, small FastAPI service",""],
+["Project deep dive rehearsed: flagship and Nationwide",""],
+["STAR stories: Wayfare 24h build, Kactus AI lessons, Nationwide requirements",""],
+["Customer-simulation mock with a friend playing a doubtful stakeholder",""],
+["15+ targeted applications and 3 referral asks","Job tracker"]],
+gate:"Onsite-ready.",res:[["Design Gurus: FDE loop round by round","https://www.designgurus.io/answers/detail/what-is-the-forward-deployed-engineer-interview-process-like-round-by-round"],["Exponent: Databricks FDE","https://www.tryexponent.com/guides/databricks-forward-deployed-engineer-interview"]]}];
+const J=[
+["genpact","Sr. AI Engineer (FDE, Applied AI)","Genpact","Gurugram","Not stated","—","now","https://to.indeed.com/aarxnsspyckq"],
+["secninjaz","AI Engineer, Agentic AI","Secninjaz","Delhi","2–4 yrs","—","now","https://to.indeed.com/aa4ww2mtslgk"],
+["immersive","FDE, AI-Fluent","Immersive Infotech","Remote","Not stated","₹7–20.5 LPA","now","https://to.indeed.com/aafyy7q4lj9z"],
+["crewai","Forward Deployed Engineer","crewAI","Bengaluru, remote","Not stated","—","stretch","https://to.indeed.com/aabyfnmv9zs7"],
+["switch","FDE (Python, Go)","Switch AI","Bengaluru","3–6 yrs","₹12.95–22.4 LPA","stretch","https://to.indeed.com/aasbvt6h8nfx"],
+["vivanet","FDE","Vivanet","Noida","4–7 yrs","₹15–25 LPA","stretch","https://to.indeed.com/aapqphdxc2zs"],
+["hackerrank","Forward Deployed Engineer","HackerRank","Bengaluru","3+ yrs","₹30–45 LPA","stretch","https://www.ycombinator.com/companies/hackerrank/jobs/6yUyOZa-forward-deployed-engineer"],
+["cars24","Builder, FDE","Deployment Inc (Cars24)","Gurugram","4–8 yrs","—","later","https://to.indeed.com/aaf4qy2sk98h"],
+["youtube","FDE, GenAI","YouTube (Google)","Bengaluru","4 yrs","—","later","https://to.indeed.com/aa6nxdymjhwk"],
+["mongodb","FDE, Industry Solutions","MongoDB","Gurugram","5+ yrs","—","later","https://to.indeed.com/aazvl6xp9tgv"]];
+const FIT={now:["Apply now","now"],stretch:["Stretch","st2"],later:["12–18 months","later"]};
+const STS=["Not yet","Applied","Referral asked","Interviewing","Offer","Rejected"];
+const SRC=[["KDnuggets: 7 steps to become an FDE (2026)","https://www.kdnuggets.com/7-steps-to-become-a-forward-deployed-engineer-in-2026"],["Pragmatic Engineer: Forward Deployed Engineers","https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers"],["roadmap.sh: Forward Deployed Engineer","https://roadmap.sh/forward-deployed-engineer"],["Amit Shekhar: FDE roadmap (GitHub)","https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap"],["Bosscoder: AI FDE curriculum","https://www.bosscoderacademy.com/ai-forward-deployed-engineer"],["a10x on DEV: FDE skill frequency","https://dev.to/manduks/how-do-you-become-a-forward-deployed-engineer-2026-2l8p"],["Greg Isenberg x Vas: FDE in 30 days","https://youtu.be/zXysLUTLjw4"],["Krish Naik: end-to-end FDE project","https://youtu.be/FSZhPDzESPU"],["Krish Naik: AI FDE roadmap","https://youtu.be/avoCzARQ5oc"],["Piyush Garg: what is an FDE (Hindi)","https://youtu.be/7JlEs6zyB_U"],["Anu Sharma: FDE without a degree","https://youtu.be/050dA-CAENo"],["Sheryians: FDE roadmap","https://youtu.be/7m5o-90iOf4"],["Nishant Chahar: FDE roadmap (Hindi)","https://youtu.be/YGhFC0hN4aw"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={done:{},jobs:{},t:0};
+try{const e=JSON.parse(document.getElementById("state").textContent);if(e&&e.done)S=e;}catch(e){}
+const K="rohan-fde-roadmap-v1";
+try{const l=JSON.parse(localStorage.getItem(K)||"null");if(l&&l.t>S.t)S=l;}catch(e){}
+const CSS=document.getElementById("css").textContent;
+const APP=document.getElementById("app").textContent;
+const $=id=>document.getElementById(id);
+const pp=p=>{const n=p.items.length;let d=0;p.items.forEach((_,i)=>{if(S.done[p.id+"-"+i])d++;});return {d,n,p:Math.round(d*100/n)};};
+function renderLine(){
+  let nowSet=false;
+  $("line").innerHTML=P.map((p,i)=>{const r=pp(p);let cls="st";if(r.p===100)cls+=" full";else if(!nowSet){cls+=" now";nowSet=true;}
+  return `<li class="${cls}"><button type="button" data-go="${p.id}" aria-label="${esc(p.nm)}, ${r.p}% done"><span class="dot" style="--p:${r.p}"><b>${i}</b></span><span class="lbl"><span class="nm">${esc(p.nm)}</span><span class="wk">${esc(p.wk)} · ${r.p}%</span>${cls.includes("now")?'<span><span class="here">You are here</span></span>':""}</span></button></li>`;}).join("");
+}
+function renderTop(){let d=0,n=0;P.forEach(p=>{const r=pp(p);d+=r.d;n+=r.n;});const pc=Math.round(d*100/n);$("pct").textContent=pc+"%";$("cnt").textContent=d+" of "+n+" done";$("barI").style.width=pc+"%";}
+function renderPhases(){
+  $("ph").innerHTML=P.map((p,i)=>{const r=pp(p);
+  const items=p.items.map((it,j)=>{const id=p.id+"-"+j;return `<li><label><input type="checkbox" id="c-${id}" data-id="${id}"${S.done[id]?" checked":""}><span class="tx">${esc(it[0])}${it[1]?`<span class="tag">${esc(it[1])}</span>`:""}</span></label></li>`;}).join("");
+  const res=p.res.map(x=>`<li><a href="${x[1]}">${esc(x[0])}</a></li>`).join("");
+  return `<article class="ph${p.flag?" flag":""}" id="${p.id}"><div class="main"><header><h3>${i}. ${esc(p.nm)}</h3><span class="wkk">${esc(p.wk)}</span><span class="pc" id="pc-${p.id}">${r.d}/${r.n}</span></header><p class="goal">${esc(p.goal)}</p><ul class="todo">${items}</ul></div><aside class="side">${p.build?`<div><h4>You ship</h4><p>${esc(p.build)}</p></div>`:""}<div class="gate"><h4>Exit gate</h4><p>${esc(p.gate)}</p></div><div><h4>Resources</h4><ul>${res}</ul></div></aside></article>`;}).join("");
+}
+function renderJobs(){
+  $("jb").innerHTML=J.map(j=>{const f=FIT[j[6]];const v=S.jobs[j[0]]||0;
+  return `<tr><td data-l="Role"><a href="${j[7]}">${esc(j[1])}</a></td><td data-l="Company">${esc(j[2])}</td><td data-l="Where">${esc(j[3])}</td><td data-l="Experience" class="nw">${esc(j[4])}</td><td data-l="Pay" class="nw">${esc(j[5])}</td><td data-l="Fit"><span class="fit ${f[1]}">${f[0]}</span></td><td data-l="Status"><select id="s-${j[0]}" data-job="${j[0]}" aria-label="Status for ${esc(j[2])}">${STS.map((s,k)=>`<option value="${k}"${k==v?" selected":""}>${s}</option>`).join("")}</select></td></tr>`;}).join("");
+}
+$("src").innerHTML=SRC.map(x=>`<li><a href="${x[1]}">${esc(x[0])}</a></li>`).join("");
+function all(){renderTop();renderLine();renderPhases();renderJobs();}
+all();
+let art=null,tm=null;
+const say=t=>{$("save").textContent=t;};
+function doc(){
+  const st=JSON.stringify(S).replace(/</g,"\\u003c");
+  const head='<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Rohan\'s FDE Roadmap</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">\n<style id="css">'+CSS+'</style>\n</head>\n<body>';
+  const body=document.body.cloneNode(true);
+  body.querySelectorAll("script").forEach(s=>s.remove());
+  body.querySelector("#line").innerHTML="";body.querySelector("#ph").innerHTML="";body.querySelector("#jb").innerHTML="";body.querySelector("#src").innerHTML="";
+  body.querySelector("#save").textContent="Loading your progress…";
+  const sc="scr"+"ipt";
+  return head+body.innerHTML+'<'+sc+' id="state" type="application/json">'+st+'</'+sc+'>\n<'+sc+' id="app">'+APP+'</'+sc+'>\n</body>\n</html>';
+}
+function save(){
+  S.t=Date.now();
+  try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}
+  clearTimeout(tm);
+  if(!art){say("Saved in this browser");return;}
+  say("Saving…");
+  tm=setTimeout(async()=>{try{await art.publish(doc());say("Saved to the page");}catch(e){const c=e&&(e.code||e.name||"");say(String(c).includes("conflict")?"Newer progress loaded from another device":"Saved in this browser only");}},2000);
+}
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.id){S.done[t.dataset.id]=t.checked;if(!t.checked)delete S.done[t.dataset.id];const pid=t.dataset.id.split("-")[0];const p=P.find(x=>x.id===pid);const r=pp(p);$("pc-"+pid).textContent=r.d+"/"+r.n;renderTop();renderLine();save();}
+  else if(t.dataset&&t.dataset.job){S.jobs[t.dataset.job]=+t.value;save();}
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){const el=$(b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}});
+let armed=false;
+$("reset").addEventListener("click",()=>{if(!armed){armed=true;$("rs").textContent="Tap again to clear every tick and job status.";setTimeout(()=>{armed=false;$("rs").textContent="";},4000);return;}armed=false;$("rs").textContent="Cleared.";S={done:{},jobs:{},t:0};all();save();});
+say("Saved in this browser");
+if(window.claude&&typeof window.claude.use==="function"){window.claude.use("artifact").then(a=>{art=a;say(a?"Progress syncs across your devices":"Saved in this browser");}).catch(()=>{});}
+}
+</script>
+</body>
+</html>
